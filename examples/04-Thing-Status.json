@@ -1,0 +1,41 @@
+[
+  {
+    "id": "t4",
+    "type": "tab",
+    "label": "Thing-Status"
+  },
+  {
+    "id": "d1",
+    "type": "openhab5-events",
+    "z": "t4",
+    "name": "Thing-Status",
+    "server": "cfg1",
+    "topics": "openhab/things/*/statuschanged",
+    "x": 140,
+    "y": 80,
+    "wires": [
+      [
+        "d2"
+      ]
+    ]
+  },
+  {
+    "id": "d2",
+    "type": "debug",
+    "z": "t4",
+    "name": "Status",
+    "active": true,
+    "tosidebar": true,
+    "complete": "true",
+    "x": 340,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "cfg1",
+    "type": "openhab5-config",
+    "name": "openHAB",
+    "url": "http://localhost:8080",
+    "timeout": "10"
+  }
+]

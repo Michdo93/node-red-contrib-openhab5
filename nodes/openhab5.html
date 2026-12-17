@@ -1,0 +1,370 @@
+<!-- ===================== Gemeinsame Hilfen ===================== -->
+<script type="text/javascript">
+(function () {
+  // Autovervollständigung der Item-Namen aus openHAB (über den Konfigurationsknoten)
+  window.openhab5ItemAuswahl = function (feld) {
+    const eingabe = $(feld);
+    let liste = [];
+    function laden() {
+      const id = $("#node-input-server").val();
+      if (!id || id === "_ADD_") return;
+      $.getJSON("openhab5/items/" + id).done((daten) => { liste = daten; });
+    }
+    $("#node-input-server").on("change", laden);
+    laden();
+    eingabe.autocomplete({
+      minLength: 0,
+      source: (req, antwort) => {
+        const t = req.term.toLowerCase();
+        antwort(liste.filter((i) => i.name.toLowerCase().includes(t) ||
+          i.label.toLowerCase().includes(t)).slice(0, 50)
+          .map((i) => ({ label: `${i.name}  (${i.type})`, value: i.name })));
+      }
+    }).on("focus", function () { $(this).autocomplete("search", $(this).val()); });
+  };
+})();
+</script>
+
+<!-- ===================== openhab5-config ===================== -->
+<script type="text/javascript">
+RED.nodes.registerType("openhab5-config", {
+  category: "config",
+  defaults: {
+    name: { value: "" },
+    url: { value: "http://localhost:8080", required: true },
+    timeout: { value: 10, validate: RED.validators.number() }
+  },
+  credentials: {
+    token: { type: "password" },
+    username: { type: "text" },
+    password: { type: "password" }
+  },
+  label: function () { return this.name || this.url; }
+});
+</script>
+<script type="text/html" data-template-name="openhab5-config">
+  <div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> <span data-i18n="openhab5.label.name"></span></label>
+    <input type="text" id="node-config-input-name">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-url"><i class="fa fa-globe"></i> URL</label>
+    <input type="text" id="node-config-input-url" placeholder="http://openhab:8080">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-token"><i class="fa fa-key"></i> <span data-i18n="openhab5.label.token"></span></label>
+    <input type="password" id="node-config-input-token" placeholder="oh.node-red.…">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-username"><i class="fa fa-user"></i> <span data-i18n="openhab5.label.username"></span></label>
+    <input type="text" id="node-config-input-username">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-password"><i class="fa fa-lock"></i> <span data-i18n="openhab5.label.password"></span></label>
+    <input type="password" id="node-config-input-password">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-timeout"><i class="fa fa-clock-o"></i> Timeout (s)</label>
+    <input type="text" id="node-config-input-timeout" style="width:80px">
+  </div>
+  <div class="form-tips" data-i18n="[html]openhab5.tip.config"></div>
+</script>
+
+<!-- ===================== openhab5-in ===================== -->
+<script type="text/javascript">
+RED.nodes.registerType("openhab5-in", {
+  category: "openHAB 5",
+  color: "#F4A261",
+  defaults: {
+    name: { value: "" },
+    server: { value: "", type: "openhab5-config", required: true },
+    item: { value: "" },
+    eventtype: { value: "statechanged" },
+    initial: { value: false },
+    convert: { value: false },
+    groupevents: { value: false }
+  },
+  inputs: 0,
+  outputs: 1,
+  icon: "openhab.svg",
+  paletteLabel: "openhab5 in",
+  label: function () { return this.name || this.item || "openhab5 in"; },
+  oneditprepare: function () { openhab5ItemAuswahl("#node-input-item"); }
+});
+</script>
+<script type="text/html" data-template-name="openhab5-in">
+  <div class="form-row">
+    <label for="node-input-server"><i class="fa fa-server"></i> openHAB</label>
+    <input type="text" id="node-input-server">
+  </div>
+  <div class="form-row">
+    <label for="node-input-item"><i class="fa fa-cube"></i> Item</label>
+    <input type="text" id="node-input-item" data-i18n="[placeholder]openhab5.placeholder.itemfilter">
+  </div>
+  <div class="form-row">
+    <label for="node-input-eventtype"><i class="fa fa-bolt"></i> <span data-i18n="openhab5.label.event"></span></label>
+    <select id="node-input-eventtype">
+      <option value="statechanged" data-i18n="openhab5.event.statechanged"></option>
+      <option value="command" data-i18n="openhab5.event.command"></option>
+      <option value="stateupdated" data-i18n="openhab5.event.stateupdated"></option>
+      <option value="all" data-i18n="openhab5.event.all"></option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label>&nbsp;</label>
+    <input type="checkbox" id="node-input-initial" style="width:auto">
+    <label for="node-input-initial" style="width:auto" data-i18n="openhab5.label.initial"></label>
+  </div>
+  <div class="form-row">
+    <label>&nbsp;</label>
+    <input type="checkbox" id="node-input-convert" style="width:auto">
+    <label for="node-input-convert" style="width:auto" data-i18n="openhab5.label.convert"></label>
+  </div>
+  <div class="form-row">
+    <label>&nbsp;</label>
+    <input type="checkbox" id="node-input-groupevents" style="width:auto">
+    <label for="node-input-groupevents" style="width:auto" data-i18n="openhab5.label.groupevents"></label>
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="openhab5.label.name"></span></label>
+    <input type="text" id="node-input-name">
+  </div>
+</script>
+
+<!-- ===================== openhab5-out ===================== -->
+<script type="text/javascript">
+RED.nodes.registerType("openhab5-out", {
+  category: "openHAB 5",
+  color: "#F4A261",
+  defaults: {
+    name: { value: "" },
+    server: { value: "", type: "openhab5-config", required: true },
+    item: { value: "" },
+    mode: { value: "command" },
+    payload: { value: "" },
+    source: { value: "node-red" }
+  },
+  inputs: 1,
+  outputs: 1,
+  icon: "openhab.svg",
+  align: "right",
+  paletteLabel: "openhab5 out",
+  label: function () { return this.name || this.item || "openhab5 out"; },
+  oneditprepare: function () { openhab5ItemAuswahl("#node-input-item"); }
+});
+</script>
+<script type="text/html" data-template-name="openhab5-out">
+  <div class="form-row">
+    <label for="node-input-server"><i class="fa fa-server"></i> openHAB</label>
+    <input type="text" id="node-input-server">
+  </div>
+  <div class="form-row">
+    <label for="node-input-item"><i class="fa fa-cube"></i> Item</label>
+    <input type="text" id="node-input-item" data-i18n="[placeholder]openhab5.placeholder.itemmsg">
+  </div>
+  <div class="form-row">
+    <label for="node-input-mode"><i class="fa fa-paper-plane"></i> <span data-i18n="openhab5.label.mode"></span></label>
+    <select id="node-input-mode">
+      <option value="command">sendCommand</option>
+      <option value="update">postUpdate</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-payload"><i class="fa fa-envelope"></i> <span data-i18n="openhab5.label.value"></span></label>
+    <input type="text" id="node-input-payload" data-i18n="[placeholder]openhab5.placeholder.payload">
+  </div>
+  <div class="form-row">
+    <label for="node-input-source"><i class="fa fa-sign-out"></i> <span data-i18n="openhab5.label.source"></span></label>
+    <input type="text" id="node-input-source">
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="openhab5.label.name"></span></label>
+    <input type="text" id="node-input-name">
+  </div>
+</script>
+
+<!-- ===================== openhab5-get ===================== -->
+<script type="text/javascript">
+RED.nodes.registerType("openhab5-get", {
+  category: "openHAB 5",
+  color: "#F4A261",
+  defaults: {
+    name: { value: "" },
+    server: { value: "", type: "openhab5-config", required: true },
+    item: { value: "" },
+    convert: { value: false }
+  },
+  inputs: 1,
+  outputs: 1,
+  icon: "openhab.svg",
+  paletteLabel: "openhab5 get",
+  label: function () { return this.name || this.item || "openhab5 get"; },
+  oneditprepare: function () { openhab5ItemAuswahl("#node-input-item"); }
+});
+</script>
+<script type="text/html" data-template-name="openhab5-get">
+  <div class="form-row">
+    <label for="node-input-server"><i class="fa fa-server"></i> openHAB</label>
+    <input type="text" id="node-input-server">
+  </div>
+  <div class="form-row">
+    <label for="node-input-item"><i class="fa fa-cube"></i> Item</label>
+    <input type="text" id="node-input-item" data-i18n="[placeholder]openhab5.placeholder.itemmsg">
+  </div>
+  <div class="form-row">
+    <label>&nbsp;</label>
+    <input type="checkbox" id="node-input-convert" style="width:auto">
+    <label for="node-input-convert" style="width:auto" data-i18n="openhab5.label.convert"></label>
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="openhab5.label.name"></span></label>
+    <input type="text" id="node-input-name">
+  </div>
+</script>
+
+<!-- ===================== openhab5-events ===================== -->
+<script type="text/javascript">
+RED.nodes.registerType("openhab5-events", {
+  category: "openHAB 5",
+  color: "#F4A261",
+  defaults: {
+    name: { value: "" },
+    server: { value: "", type: "openhab5-config", required: true },
+    topics: { value: "openhab/things/*/statuschanged", required: true }
+  },
+  inputs: 0,
+  outputs: 1,
+  icon: "openhab.svg",
+  paletteLabel: "openhab5 events",
+  label: function () { return this.name || this.topics || "openhab5 events"; }
+});
+</script>
+<script type="text/html" data-template-name="openhab5-events">
+  <div class="form-row">
+    <label for="node-input-server"><i class="fa fa-server"></i> openHAB</label>
+    <input type="text" id="node-input-server">
+  </div>
+  <div class="form-row">
+    <label for="node-input-topics"><i class="fa fa-filter"></i> Topics</label>
+    <input type="text" id="node-input-topics">
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="openhab5.label.name"></span></label>
+    <input type="text" id="node-input-name">
+  </div>
+  <div class="form-tips" data-i18n="[html]openhab5.tip.topics"></div>
+</script>
+
+<!-- ===================== openhab5-rule ===================== -->
+<script type="text/javascript">
+RED.nodes.registerType("openhab5-rule", {
+  category: "openHAB 5",
+  color: "#F4A261",
+  defaults: {
+    name: { value: "" },
+    server: { value: "", type: "openhab5-config", required: true },
+    rule: { value: "" },
+    action: { value: "run" }
+  },
+  inputs: 1,
+  outputs: 1,
+  icon: "openhab.svg",
+  paletteLabel: "openhab5 rule",
+  label: function () { return this.name || this.rule || "openhab5 rule"; }
+});
+</script>
+<script type="text/html" data-template-name="openhab5-rule">
+  <div class="form-row">
+    <label for="node-input-server"><i class="fa fa-server"></i> openHAB</label>
+    <input type="text" id="node-input-server">
+  </div>
+  <div class="form-row">
+    <label for="node-input-rule"><i class="fa fa-cogs"></i> <span data-i18n="openhab5.label.rule"></span></label>
+    <input type="text" id="node-input-rule" data-i18n="[placeholder]openhab5.placeholder.rule">
+  </div>
+  <div class="form-row">
+    <label for="node-input-action"><i class="fa fa-play"></i> <span data-i18n="openhab5.label.action"></span></label>
+    <select id="node-input-action">
+      <option value="run" data-i18n="openhab5.action.run"></option>
+      <option value="enable" data-i18n="openhab5.action.enable"></option>
+      <option value="disable" data-i18n="openhab5.action.disable"></option>
+      <option value="status" data-i18n="openhab5.action.status"></option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="openhab5.label.name"></span></label>
+    <input type="text" id="node-input-name">
+  </div>
+</script>
+
+<!-- ===================== openhab5-test ===================== -->
+<script type="text/javascript">
+RED.nodes.registerType("openhab5-test", {
+  category: "openHAB 5",
+  color: "#F4A261",
+  defaults: {
+    name: { value: "" },
+    server: { value: "", type: "openhab5-config", required: true },
+    check: { value: "itemExists" },
+    target: { value: "" },
+    value: { value: "" },
+    expected: { value: "" },
+    timeout: { value: 10, validate: RED.validators.number() }
+  },
+  inputs: 1,
+  outputs: 2,
+  outputLabels: function (i) { return i === 0 ? this._("openhab5.output.passed") : this._("openhab5.output.failed"); },
+  icon: "openhab.svg",
+  paletteLabel: "openhab5 test",
+  label: function () { return this.name || (this.check + (this.target ? ": " + this.target : "")); },
+  oneditprepare: function () { openhab5ItemAuswahl("#node-input-target"); }
+});
+</script>
+<script type="text/html" data-template-name="openhab5-test">
+  <div class="form-row">
+    <label for="node-input-server"><i class="fa fa-server"></i> openHAB</label>
+    <input type="text" id="node-input-server">
+  </div>
+  <div class="form-row">
+    <label for="node-input-check"><i class="fa fa-check-square-o"></i> <span data-i18n="openhab5.label.check"></span></label>
+    <select id="node-input-check">
+      <option value="itemExists">doesItemExist</option>
+      <option value="itemType">checkItemIsType</option>
+      <option value="itemState">checkItemHasState</option>
+      <option value="groupMember">doesGroupContainMember</option>
+      <option value="testSwitch">testSwitch</option>
+      <option value="testDimmer">testDimmer</option>
+      <option value="testNumber">testNumber</option>
+      <option value="testString">testString</option>
+      <option value="testRollershutter">testRollershutter</option>
+      <option value="testContact">testContact</option>
+      <option value="thingOnline">isThingOnline</option>
+      <option value="ruleActive">isRuleActive</option>
+      <option value="ruleExecution">testRuleExecution</option>
+      <option value="itemLinked">isItemLinkedToAnyChannel</option>
+      <option value="sitemapExists">doesSitemapExist</option>
+      <option value="sitemapItem">doesSitemapContainItem</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-target"><i class="fa fa-crosshairs"></i> <span data-i18n="openhab5.label.target"></span></label>
+    <input type="text" id="node-input-target" data-i18n="[placeholder]openhab5.placeholder.target">
+  </div>
+  <div class="form-row">
+    <label for="node-input-value"><i class="fa fa-pencil"></i> <span data-i18n="openhab5.label.value"></span></label>
+    <input type="text" id="node-input-value">
+  </div>
+  <div class="form-row">
+    <label for="node-input-expected"><i class="fa fa-flag-checkered"></i> <span data-i18n="openhab5.label.expected"></span></label>
+    <input type="text" id="node-input-expected">
+  </div>
+  <div class="form-row">
+    <label for="node-input-timeout"><i class="fa fa-clock-o"></i> Timeout (s)</label>
+    <input type="text" id="node-input-timeout" style="width:80px">
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="openhab5.label.name"></span></label>
+    <input type="text" id="node-input-name">
+  </div>
+  <div class="form-tips" data-i18n="[html]openhab5.tip.test"></div>
+</script>

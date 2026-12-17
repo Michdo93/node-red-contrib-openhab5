@@ -1,0 +1,100 @@
+[
+  {
+    "id": "t3",
+    "type": "tab",
+    "label": "Gesundheitscheck"
+  },
+  {
+    "id": "c1",
+    "type": "inject",
+    "z": "t3",
+    "name": "jede Minute",
+    "props": [],
+    "repeat": "60",
+    "once": true,
+    "onceDelay": "5",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "c2",
+        "c3"
+      ]
+    ]
+  },
+  {
+    "id": "c2",
+    "type": "openhab5-test",
+    "z": "t3",
+    "name": "Item vorhanden",
+    "server": "cfg1",
+    "check": "itemExists",
+    "target": "Wohnzimmer_Deckenlampe_Schalter",
+    "value": "",
+    "expected": "",
+    "timeout": "10",
+    "x": 340,
+    "y": 60,
+    "wires": [
+      [
+        "c4"
+      ],
+      [
+        "c5"
+      ]
+    ]
+  },
+  {
+    "id": "c3",
+    "type": "openhab5-test",
+    "z": "t3",
+    "name": "Regel aktiv",
+    "server": "cfg1",
+    "check": "ruleActive",
+    "target": "virtuelles_haus-2",
+    "value": "",
+    "expected": "",
+    "timeout": "10",
+    "x": 330,
+    "y": 120,
+    "wires": [
+      [
+        "c4"
+      ],
+      [
+        "c5"
+      ]
+    ]
+  },
+  {
+    "id": "c4",
+    "type": "debug",
+    "z": "t3",
+    "name": "ok",
+    "active": true,
+    "tosidebar": true,
+    "complete": "test",
+    "x": 540,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "c5",
+    "type": "debug",
+    "z": "t3",
+    "name": "FEHLER",
+    "active": true,
+    "tosidebar": true,
+    "complete": "test",
+    "x": 550,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "cfg1",
+    "type": "openhab5-config",
+    "name": "openHAB",
+    "url": "http://localhost:8080",
+    "timeout": "10"
+  }
+]

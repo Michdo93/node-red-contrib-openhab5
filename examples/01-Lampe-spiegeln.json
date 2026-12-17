@@ -1,0 +1,62 @@
+[
+  {
+    "id": "t1",
+    "type": "tab",
+    "label": "Lampe spiegeln"
+  },
+  {
+    "id": "a1",
+    "type": "openhab5-in",
+    "z": "t1",
+    "name": "Deckenlampe geändert",
+    "server": "cfg1",
+    "item": "Wohnzimmer_Deckenlampe_Schalter",
+    "eventtype": "statechanged",
+    "initial": true,
+    "convert": true,
+    "groupevents": false,
+    "x": 160,
+    "y": 80,
+    "wires": [
+      [
+        "a2",
+        "a3"
+      ]
+    ]
+  },
+  {
+    "id": "a2",
+    "type": "debug",
+    "z": "t1",
+    "name": "Zustand",
+    "active": true,
+    "tosidebar": true,
+    "complete": "true",
+    "x": 390,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "a3",
+    "type": "openhab5-out",
+    "z": "t1",
+    "name": "Stehlampe folgt",
+    "server": "cfg1",
+    "item": "Wohnzimmer_Steckdose_Schalter",
+    "mode": "command",
+    "payload": "",
+    "source": "node-red",
+    "x": 400,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "cfg1",
+    "type": "openhab5-config",
+    "name": "openHAB",
+    "url": "http://localhost:8080",
+    "timeout": "10"
+  }
+]

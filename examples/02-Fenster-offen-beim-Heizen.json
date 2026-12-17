@@ -1,0 +1,101 @@
+[
+  {
+    "id": "t2",
+    "type": "tab",
+    "label": "Fenster offen beim Heizen"
+  },
+  {
+    "id": "b1",
+    "type": "openhab5-in",
+    "z": "t2",
+    "name": "Fenster",
+    "server": "cfg1",
+    "item": "*_Fenster_Kontakt",
+    "eventtype": "statechanged",
+    "initial": false,
+    "convert": false,
+    "groupevents": false,
+    "x": 120,
+    "y": 80,
+    "wires": [
+      [
+        "b2"
+      ]
+    ]
+  },
+  {
+    "id": "b2",
+    "type": "switch",
+    "z": "t2",
+    "name": "OPEN?",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "OPEN",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 290,
+    "y": 80,
+    "wires": [
+      [
+        "b3"
+      ]
+    ]
+  },
+  {
+    "id": "b3",
+    "type": "openhab5-get",
+    "z": "t2",
+    "name": "Solltemperatur",
+    "server": "cfg1",
+    "item": "Wohnzimmer_Thermostat_Soll",
+    "convert": true,
+    "x": 460,
+    "y": 80,
+    "wires": [
+      [
+        "b4"
+      ]
+    ]
+  },
+  {
+    "id": "b4",
+    "type": "function",
+    "z": "t2",
+    "name": "Meldung",
+    "func": "if (msg.payload > 18) {\n  msg.payload = `Fenster offen, Heizung soll ${msg.payload} °C`;\n  return msg;\n}\nreturn null;",
+    "outputs": 1,
+    "x": 640,
+    "y": 80,
+    "wires": [
+      [
+        "b5"
+      ]
+    ]
+  },
+  {
+    "id": "b5",
+    "type": "debug",
+    "z": "t2",
+    "name": "Warnung",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "x": 800,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "cfg1",
+    "type": "openhab5-config",
+    "name": "openHAB",
+    "url": "http://localhost:8080",
+    "timeout": "10"
+  }
+]

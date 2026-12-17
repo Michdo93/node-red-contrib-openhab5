@@ -1,0 +1,28 @@
+{
+  "openhab5": {
+    "label": {
+      "name": "Name", "token": "API-Token", "username": "Benutzer", "password": "Passwort",
+      "event": "Ereignis", "initial": "Aktuellen Zustand beim Deploy ausgeben",
+      "convert": "Werte umwandeln (ON → true, Zahlen → Zahl)",
+      "groupevents": "Auch Gruppenereignisse", "mode": "Senden als", "value": "Wert",
+      "source": "Quelle", "rule": "Regel-UID", "action": "Aktion", "check": "Prüfung",
+      "target": "Ziel", "expected": "Erwartet"
+    },
+    "placeholder": {
+      "itemfilter": "Item-Name, * als Platzhalter, Liste mit Kommas, leer = alle",
+      "itemmsg": "leer = msg.topic", "payload": "leer = msg.payload",
+      "rule": "leer = msg.topic", "target": "Item, Thing oder Regel (leer = msg.topic)"
+    },
+    "event": {
+      "statechanged": "Zustand geändert", "command": "Befehl erhalten",
+      "stateupdated": "Zustand aktualisiert (auch unverändert)", "all": "alle Item-Ereignisse"
+    },
+    "action": { "run": "jetzt ausführen", "enable": "aktivieren", "disable": "deaktivieren", "status": "Status lesen" },
+    "output": { "passed": "bestanden", "failed": "nicht bestanden" },
+    "tip": {
+      "config": "Das Token legen Sie in openHAB unter <i>Profil → API-Tokens</i> an. Benutzer und Passwort sind nur ohne Token nötig.",
+      "topics": "openHAB-Topics mit Kommas getrennt, <code>*</code> passt auch auf Schrägstriche, z. B. <code>openhab/things/*/statuschanged</code>.",
+      "test": "Nutzt <code>nodejs-openhab-test-suite</code>. <i>Wert</i> ist der Befehl oder zweite Parameter, <i>Erwartet</i> der erwartete Zustand."
+    }
+  }
+}

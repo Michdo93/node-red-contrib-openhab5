@@ -1,0 +1,28 @@
+{
+  "openhab5": {
+    "label": {
+      "name": "Name", "token": "API token", "username": "User", "password": "Password",
+      "event": "Event", "initial": "Output current state on deploy",
+      "convert": "Convert values (ON → true, numbers → number)",
+      "groupevents": "Also group events", "mode": "Send as", "value": "Value",
+      "source": "Source", "rule": "Rule UID", "action": "Action", "check": "Check",
+      "target": "Target", "expected": "Expected"
+    },
+    "placeholder": {
+      "itemfilter": "Item name, * wildcard, list with commas, empty = all",
+      "itemmsg": "empty = msg.topic", "payload": "empty = msg.payload",
+      "rule": "empty = msg.topic", "target": "Item, thing or rule (empty = msg.topic)"
+    },
+    "event": {
+      "statechanged": "state changed", "command": "command received",
+      "stateupdated": "state updated (also unchanged)", "all": "all item events"
+    },
+    "action": { "run": "run now", "enable": "enable", "disable": "disable", "status": "read status" },
+    "output": { "passed": "passed", "failed": "failed" },
+    "tip": {
+      "config": "Create the token in openHAB under <i>Profile → API Tokens</i>. User and password are only needed without a token.",
+      "topics": "Comma-separated openHAB topics, <code>*</code> also matches slashes, e.g. <code>openhab/things/*/statuschanged</code>.",
+      "test": "Uses <code>nodejs-openhab-test-suite</code>. <i>Value</i> is the command or second parameter, <i>Expected</i> the expected state."
+    }
+  }
+}

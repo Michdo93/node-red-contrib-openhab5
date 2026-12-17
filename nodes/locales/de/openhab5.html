@@ -1,0 +1,34 @@
+<script type="text/html" data-help-name="openhab5-config">
+  <p>Verbindung zu einem openHAB-4- oder -5-Server.</p>
+  <p>Wird von allen openHAB-5-Knoten gemeinsam genutzt. Ein Ereignisstrom (Server-Sent Events) je Verbindung bedient alle <code>openhab5 in</code>-Knoten und verbindet sich bei Abbrüchen selbst neu.</p><h3>Eigenschaften</h3><dl class="message-properties"><dt>URL</dt><dd>z. B. <code>http://openhab:8080</code></dd><dt>API-Token</dt><dd>empfohlen; in openHAB unter Profil → API-Tokens anlegen</dd><dt>Benutzer / Passwort</dt><dd>nur, wenn kein Token verwendet wird</dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-in">
+  <p>Gibt eine Nachricht aus, wenn sich ein Item ändert, einen Befehl erhält oder aktualisiert wird.</p>
+  <h3>Ausgabe</h3><dl class="message-properties"><dt>topic <span class="property-type">string</span></dt><dd>Item-Name</dd><dt>payload <span class="property-type">string | number | boolean</span></dt><dd>neuer Zustand oder Befehl</dd><dt>event <span class="property-type">string</span></dt><dd><code>statechanged</code>, <code>command</code>, <code>stateupdated</code>, <code>initial</code> …</dd><dt>oldValue</dt><dd>vorheriger Zustand (nur bei Zustandsänderung)</dd><dt>openhab <span class="property-type">object</span></dt><dd>das unveränderte openHAB-Ereignis</dd></dl><h3>Details</h3><p>Der Item-Filter nimmt einen Namen, Platzhalter mit <code>*</code> (<code>Wohnzimmer_*</code>) oder eine Liste mit Kommas. Leer bedeutet alle Items.</p>
+</script>
+
+<script type="text/html" data-help-name="openhab5-out">
+  <p>Sendet einen Befehl oder eine Zustandsaktualisierung an ein Item.</p>
+  <h3>Eingabe</h3><dl class="message-properties"><dt>payload</dt><dd>der Wert; <code>true/false</code> werden zu <code>ON/OFF</code>, <code>{h,s,b}</code> zu einer HSB-Farbe</dd><dt class="optional">topic</dt><dd>Item-Name, falls nicht im Knoten eingetragen</dd><dt class="optional">mode</dt><dd><code>command</code> oder <code>update</code></dd></dl><h3>Ausgabe</h3><p>Die Eingangsnachricht mit <code>msg.openhab</code> (Item, Modus, Wert, Ergebnis).</p>
+</script>
+
+<script type="text/html" data-help-name="openhab5-get">
+  <p>Liest den aktuellen Zustand eines Items.</p>
+  <h3>Eingabe</h3><dl class="message-properties"><dt class="optional">topic</dt><dd>Item-Name, falls nicht im Knoten eingetragen</dd></dl><h3>Ausgabe</h3><dl class="message-properties"><dt>payload</dt><dd>Zustand</dd><dt>item <span class="property-type">object</span></dt><dd>das vollständige Item mit Label, Typ, Tags und Metadaten</dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-events">
+  <p>Eigener Ereignisstrom mit frei wählbarem Topic-Filter.</p>
+  <p>Für alles jenseits von Item-Zuständen: Thing-Status (<code>openhab/things/*/statuschanged</code>), Regelstatus (<code>openhab/rules/*/state</code>), Inbox (<code>openhab/inbox/*</code>) …</p><h3>Ausgabe</h3><dl class="message-properties"><dt>topic</dt><dd>das openHAB-Topic</dd><dt>payload <span class="property-type">object</span></dt><dd>die dekodierten Ereignisdaten</dd><dt>type</dt><dd>Ereignistyp, z. B. <code>ThingStatusInfoChangedEvent</code></dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-rule">
+  <p>Führt eine openHAB-Regel aus, aktiviert oder deaktiviert sie oder liest ihren Status.</p>
+  <h3>Eingabe</h3><dl class="message-properties"><dt class="optional">topic</dt><dd>Regel-UID, falls nicht im Knoten eingetragen</dd><dt class="optional">action</dt><dd><code>run</code>, <code>enable</code>, <code>disable</code>, <code>status</code></dd><dt class="optional">payload <span class="property-type">object</span></dt><dd>Kontextdaten für <code>run</code></dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-test">
+  <p>Prüft Items, Things, Regeln und Sitemaps mit nodejs-openhab-test-suite.</p>
+  <p>Ausgang 1 erhält die Nachricht, wenn die Prüfung bestanden ist, Ausgang 2, wenn nicht. <code>msg.payload</code> ist <code>true</code> oder <code>false</code>, <code>msg.test</code> enthält Details und die Dauer.</p><p>Jede Eigenschaft lässt sich mit <code>msg.check</code>, <code>msg.target</code>, <code>msg.value</code>, <code>msg.expected</code>, <code>msg.timeout</code> überschreiben. Die <code>test…</code>-Prüfungen senden einen Befehl, warten auf den erwarteten Zustand und stellen danach den vorherigen Zustand wieder her.</p>
+</script>

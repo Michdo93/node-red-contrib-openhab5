@@ -1,0 +1,34 @@
+<script type="text/html" data-help-name="openhab5-config">
+  <p>Connection to an openHAB 4 or 5 server.</p>
+  <p>Shared by all openHAB 5 nodes. One event stream (Server-Sent Events) per connection serves all <code>openhab5 in</code> nodes; it reconnects automatically.</p><h3>Properties</h3><dl class="message-properties"><dt>URL</dt><dd>e.g. <code>http://openhab:8080</code></dd><dt>API token</dt><dd>recommended; created in openHAB under Profile → API Tokens</dd><dt>User / Password</dt><dd>only if no token is used</dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-in">
+  <p>Emits a message when an item changes, receives a command or is updated.</p>
+  <h3>Outputs</h3><dl class="message-properties"><dt>topic <span class="property-type">string</span></dt><dd>item name</dd><dt>payload <span class="property-type">string | number | boolean</span></dt><dd>new state or command</dd><dt>event <span class="property-type">string</span></dt><dd><code>statechanged</code>, <code>command</code>, <code>stateupdated</code>, <code>initial</code> …</dd><dt>oldValue</dt><dd>previous state (state changed only)</dd><dt>openhab <span class="property-type">object</span></dt><dd>the raw openHAB event</dd></dl><h3>Details</h3><p>The item filter accepts a name, <code>*</code> wildcards (<code>Wohnzimmer_*</code>) or a comma-separated list. Empty means all items.</p>
+</script>
+
+<script type="text/html" data-help-name="openhab5-out">
+  <p>Sends a command or a state update to an item.</p>
+  <h3>Inputs</h3><dl class="message-properties"><dt>payload</dt><dd>the value; <code>true/false</code> become <code>ON/OFF</code>, <code>{h,s,b}</code> becomes an HSB color</dd><dt class="optional">topic</dt><dd>item name, if not set in the node</dd><dt class="optional">mode</dt><dd><code>command</code> or <code>update</code></dd></dl><h3>Outputs</h3><p>The input message with <code>msg.openhab</code> (item, mode, value, result).</p>
+</script>
+
+<script type="text/html" data-help-name="openhab5-get">
+  <p>Reads the current state of an item.</p>
+  <h3>Inputs</h3><dl class="message-properties"><dt class="optional">topic</dt><dd>item name, if not set in the node</dd></dl><h3>Outputs</h3><dl class="message-properties"><dt>payload</dt><dd>state</dd><dt>item <span class="property-type">object</span></dt><dd>the complete item with label, type, tags and metadata</dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-events">
+  <p>Own event stream with any topic filter.</p>
+  <p>For everything beyond item states: thing status (<code>openhab/things/*/statuschanged</code>), rule status (<code>openhab/rules/*/state</code>), inbox (<code>openhab/inbox/*</code>) …</p><h3>Outputs</h3><dl class="message-properties"><dt>topic</dt><dd>the openHAB topic</dd><dt>payload <span class="property-type">object</span></dt><dd>decoded event data</dd><dt>type</dt><dd>event type, e.g. <code>ThingStatusInfoChangedEvent</code></dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-rule">
+  <p>Runs, enables or disables an openHAB rule or reads its status.</p>
+  <h3>Inputs</h3><dl class="message-properties"><dt class="optional">topic</dt><dd>rule UID, if not set in the node</dd><dt class="optional">action</dt><dd><code>run</code>, <code>enable</code>, <code>disable</code>, <code>status</code></dd><dt class="optional">payload <span class="property-type">object</span></dt><dd>context data for <code>run</code></dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-test">
+  <p>Checks items, things, rules and sitemaps with nodejs-openhab-test-suite.</p>
+  <p>Output 1 receives the message if the check passed, output 2 if it failed. <code>msg.payload</code> is <code>true</code> or <code>false</code>, <code>msg.test</code> contains details and the duration.</p><p>Each property can be overridden by <code>msg.check</code>, <code>msg.target</code>, <code>msg.value</code>, <code>msg.expected</code>, <code>msg.timeout</code>. The <code>test…</code> checks send a command, wait for the expected state and restore the previous state.</p>
+</script>
