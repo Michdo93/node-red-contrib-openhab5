@@ -6,6 +6,7 @@
 <script type="text/html" data-help-name="openhab5-in">
   <p>Emits a message when an item changes, receives a command or is updated.</p>
   <h3>Outputs</h3><dl class="message-properties"><dt>topic <span class="property-type">string</span></dt><dd>item name</dd><dt>payload <span class="property-type">string | number | boolean</span></dt><dd>new state or command</dd><dt>event <span class="property-type">string</span></dt><dd><code>statechanged</code>, <code>command</code>, <code>stateupdated</code>, <code>initial</code> …</dd><dt>oldValue</dt><dd>previous state (state changed only)</dd><dt>openhab <span class="property-type">object</span></dt><dd>the raw openHAB event</dd></dl><h3>Details</h3><p>The item filter accepts a name, <code>*</code> wildcards (<code>Wohnzimmer_*</code>) or a comma-separated list. Empty means all items.</p>
+<h3>Filters like openHAB rules</h3><p><b>Member of</b>: all direct members of a group instead of one item (<code>Member of gHall received command</code>); <code>msg.group</code> holds the group, <code>msg.topic</code> the triggering item. <b>Value</b> filters commands and updates (<code>received command ON</code>), <b>from</b>/<b>to</b> state changes (<code>changed from OFF to ON</code>). Several values with commas.</p>
 </script>
 
 <script type="text/html" data-help-name="openhab5-out">
@@ -18,9 +19,32 @@
   <h3>Inputs</h3><dl class="message-properties"><dt class="optional">topic</dt><dd>item name, if not set in the node</dd></dl><h3>Outputs</h3><dl class="message-properties"><dt>payload</dt><dd>state</dd><dt>item <span class="property-type">object</span></dt><dd>the complete item with label, type, tags and metadata</dd></dl>
 </script>
 
+<script type="text/html" data-help-name="openhab5-thing">
+  <p>Reacts on thing status – like <code>Thing &lt;uid&gt; changed [from] [to]</code> or <code>received update [status]</code>.</p>
+  <h3>Output</h3><dl class="message-properties"><dt>topic</dt><dd>thing UID</dd><dt>payload</dt><dd>status: <code>ONLINE</code>, <code>OFFLINE</code>, <code>UNKNOWN</code>, <code>UNINITIALIZED</code> …</dd><dt>oldValue</dt><dd>previous status (changed only)</dd><dt>detail</dt><dd>status detail</dd><dt>description</dt><dd>binding description</dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-channel">
+  <p>Reacts on trigger channels – like <code>Channel "&lt;uid&gt;" triggered [event]</code>, e.g. buttons or astro events.</p>
+  <h3>Output</h3><dl class="message-properties"><dt>topic</dt><dd>channel UID</dd><dt>payload</dt><dd>the event</dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-time">
+  <p>Triggers at the time stored in a DateTime item – like <code>Time is &lt;item&gt; [timeOnly] [offset=N]</code>.</p>
+  <p>Reschedules when the item changes. <b>Time of day only</b> triggers every day. <b>Offset</b> shifts by seconds (negative: earlier).</p>
+  <h3>Output</h3><dl class="message-properties"><dt>topic</dt><dd>item name</dd><dt>payload</dt><dd>trigger time (ISO 8601)</dd><dt>state</dt><dd>item state</dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-system">
+  <p>System trigger: fires when openHAB reaches the selected start level – like <code>System started</code> (100) or <code>System reached start level 80</code>.</p>
+  <p>During an openHAB restart the node polls every second so no start level is missed. <b>Also on deploy</b> fires once if openHAB is already running.</p>
+  <h3>Output</h3><dl class="message-properties"><dt>payload</dt><dd>start level</dd><dt>event</dt><dd><code>startlevel</code> or <code>deploy</code></dd></dl>
+</script>
+
 <script type="text/html" data-help-name="openhab5-events">
   <p>Own event stream with any topic filter.</p>
   <p>For everything beyond item states: thing status (<code>openhab/things/*/statuschanged</code>), rule status (<code>openhab/rules/*/state</code>), inbox (<code>openhab/inbox/*</code>) …</p><h3>Outputs</h3><dl class="message-properties"><dt>topic</dt><dd>the openHAB topic</dd><dt>payload <span class="property-type">object</span></dt><dd>decoded event data</dd><dt>type</dt><dd>event type, e.g. <code>ThingStatusInfoChangedEvent</code></dd></dl>
+<p><b>System triggers</b>: <code>openhab/system/*</code> delivers openHAB start levels (<code>StartlevelEvent</code>, 100 = fully started).</p>
 </script>
 
 <script type="text/html" data-help-name="openhab5-rule">

@@ -15,7 +15,7 @@ module.exports = function (RED) {
     const items = new Items(server.client);
 
     knoten.on("input", async (msg, send, done) => {
-      const name = config.item || msg.item || msg.topic;
+      const name = config.item || (typeof msg.item === "string" ? msg.item : null) || msg.topic;
       const modus = msg.mode || config.mode || "command";
       const wert = config.payload ? config.payload : alsBefehl(msg.payload);
       if (!name) return done(new Error("Kein Item: im Knoten eintragen oder msg.topic setzen"));

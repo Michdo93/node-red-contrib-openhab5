@@ -1,24 +1,58 @@
 {
   "openhab5": {
     "label": {
-      "name": "Name", "token": "API-Token", "username": "Benutzer", "password": "Passwort",
-      "event": "Ereignis", "initial": "Aktuellen Zustand beim Deploy ausgeben",
+      "name": "Name",
+      "token": "API-Token",
+      "username": "Benutzer",
+      "password": "Passwort",
+      "event": "Ereignis",
+      "initial": "Aktuellen Zustand beim Deploy ausgeben",
       "convert": "Werte umwandeln (ON → true, Zahlen → Zahl)",
-      "groupevents": "Auch Gruppenereignisse", "mode": "Senden als", "value": "Wert",
-      "source": "Quelle", "rule": "Regel-UID", "action": "Aktion", "check": "Prüfung",
-      "target": "Ziel", "expected": "Erwartet"
+      "groupevents": "Auch Gruppenereignisse",
+      "mode": "Senden als",
+      "value": "Wert",
+      "source": "Quelle",
+      "rule": "Regel-UID",
+      "action": "Aktion",
+      "check": "Prüfung",
+      "target": "Ziel",
+      "expected": "Erwartet",
+      "from": "von (from)",
+      "to": "nach (to)",
+      "triggerevent": "Ereignis",
+      "timeonly": "Nur die Uhrzeit (täglich)",
+      "offset": "Versatz (s)",
+      "ondeploy": "Auch beim Deploy auslösen, wenn openHAB schon läuft"
     },
     "placeholder": {
       "itemfilter": "Item-Name, * als Platzhalter, Liste mit Kommas, leer = alle",
-      "itemmsg": "leer = msg.topic", "payload": "leer = msg.payload",
-      "rule": "leer = msg.topic", "target": "Item, Thing oder Regel (leer = msg.topic)"
+      "itemmsg": "leer = msg.topic",
+      "payload": "leer = msg.payload",
+      "rule": "leer = msg.topic",
+      "target": "Item, Thing oder Regel (leer = msg.topic)",
+      "memberof": "Gruppe: Ereignisse aller direkten Mitglieder (statt Item)",
+      "filter": "leer = jeder Wert, Liste mit Kommas",
+      "thing": "Thing-UID, * als Platzhalter, leer = alle",
+      "channel": "Channel-UID, * als Platzhalter, z. B. astro:sun:home:rise#event"
     },
     "event": {
-      "statechanged": "Zustand geändert", "command": "Befehl erhalten",
-      "stateupdated": "Zustand aktualisiert (auch unverändert)", "all": "alle Item-Ereignisse"
+      "statechanged": "Zustand geändert",
+      "command": "Befehl erhalten",
+      "stateupdated": "Zustand aktualisiert (auch unverändert)",
+      "all": "alle Item-Ereignisse",
+      "thingchanged": "Status geändert (changed)",
+      "thingupdate": "Status erhalten (received update)"
     },
-    "action": { "run": "jetzt ausführen", "enable": "aktivieren", "disable": "deaktivieren", "status": "Status lesen" },
-    "output": { "passed": "bestanden", "failed": "nicht bestanden" },
+    "action": {
+      "run": "jetzt ausführen",
+      "enable": "aktivieren",
+      "disable": "deaktivieren",
+      "status": "Status lesen"
+    },
+    "output": {
+      "passed": "bestanden",
+      "failed": "nicht bestanden"
+    },
     "tip": {
       "config": "Das Token legen Sie in openHAB unter <i>Profil → API-Tokens</i> an. Benutzer und Passwort sind nur ohne Token nötig.",
       "topics": "openHAB-Topics mit Kommas getrennt, <code>*</code> passt auch auf Schrägstriche, z. B. <code>openhab/things/*/statuschanged</code>.",

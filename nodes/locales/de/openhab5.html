@@ -6,6 +6,7 @@
 <script type="text/html" data-help-name="openhab5-in">
   <p>Gibt eine Nachricht aus, wenn sich ein Item ändert, einen Befehl erhält oder aktualisiert wird.</p>
   <h3>Ausgabe</h3><dl class="message-properties"><dt>topic <span class="property-type">string</span></dt><dd>Item-Name</dd><dt>payload <span class="property-type">string | number | boolean</span></dt><dd>neuer Zustand oder Befehl</dd><dt>event <span class="property-type">string</span></dt><dd><code>statechanged</code>, <code>command</code>, <code>stateupdated</code>, <code>initial</code> …</dd><dt>oldValue</dt><dd>vorheriger Zustand (nur bei Zustandsänderung)</dd><dt>openhab <span class="property-type">object</span></dt><dd>das unveränderte openHAB-Ereignis</dd></dl><h3>Details</h3><p>Der Item-Filter nimmt einen Namen, Platzhalter mit <code>*</code> (<code>Wohnzimmer_*</code>) oder eine Liste mit Kommas. Leer bedeutet alle Items.</p>
+<h3>Filter wie in openHAB-Regeln</h3><p><b>Member of</b>: statt eines Items alle direkten Mitglieder einer Gruppe (<code>Member of gFlur received command</code>); <code>msg.group</code> enthält die Gruppe, <code>msg.topic</code> das auslösende Item. <b>Wert</b> filtert Befehle und Aktualisierungen (<code>received command ON</code>), <b>von</b>/<b>nach</b> Zustandsänderungen (<code>changed from OFF to ON</code>). Mehrere Werte mit Kommas.</p>
 </script>
 
 <script type="text/html" data-help-name="openhab5-out">
@@ -18,9 +19,32 @@
   <h3>Eingabe</h3><dl class="message-properties"><dt class="optional">topic</dt><dd>Item-Name, falls nicht im Knoten eingetragen</dd></dl><h3>Ausgabe</h3><dl class="message-properties"><dt>payload</dt><dd>Zustand</dd><dt>item <span class="property-type">object</span></dt><dd>das vollständige Item mit Label, Typ, Tags und Metadaten</dd></dl>
 </script>
 
+<script type="text/html" data-help-name="openhab5-thing">
+  <p>Reagiert auf den Status von Things – wie <code>Thing &lt;uid&gt; changed [from] [to]</code> oder <code>received update [status]</code>.</p>
+  <h3>Ausgabe</h3><dl class="message-properties"><dt>topic</dt><dd>Thing-UID</dd><dt>payload</dt><dd>Status: <code>ONLINE</code>, <code>OFFLINE</code>, <code>UNKNOWN</code>, <code>UNINITIALIZED</code> …</dd><dt>oldValue</dt><dd>vorheriger Status (nur bei <i>geändert</i>)</dd><dt>detail</dt><dd>Statusdetail, z. B. <code>COMMUNICATION_ERROR</code></dd><dt>description</dt><dd>Beschreibung des Bindings</dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-channel">
+  <p>Reagiert auf Trigger-Channels – wie <code>Channel "&lt;uid&gt;" triggered [event]</code>, etwa Taster (<code>PRESSED</code>, <code>SHORT_PRESSED</code>) oder Astro-Ereignisse (<code>START</code>).</p>
+  <h3>Ausgabe</h3><dl class="message-properties"><dt>topic</dt><dd>Channel-UID</dd><dt>payload</dt><dd>das Ereignis</dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-time">
+  <p>Löst zu der Zeit aus, die in einem DateTime-Item steht – wie <code>Time is &lt;item&gt; [timeOnly] [offset=N]</code>.</p>
+  <p>Ändert sich das Item, plant der Knoten neu. <b>Nur die Uhrzeit</b> nimmt Stunde, Minute und Sekunde und löst jeden Tag aus. <b>Versatz</b> verschiebt den Zeitpunkt um Sekunden (negativ: früher).</p>
+  <h3>Ausgabe</h3><dl class="message-properties"><dt>topic</dt><dd>Item-Name</dd><dt>payload</dt><dd>der Auslösezeitpunkt (ISO 8601)</dd><dt>state</dt><dd>Zustand des Items</dd></dl>
+</script>
+
+<script type="text/html" data-help-name="openhab5-system">
+  <p>System-Trigger: löst aus, sobald openHAB das gewählte Startlevel erreicht – wie <code>System started</code> (100) oder <code>System reached start level 80</code>.</p>
+  <p>Bei einem Neustart von openHAB fragt der Knoten jede Sekunde nach, damit kein Startlevel verloren geht. <b>Auch beim Deploy</b> löst zusätzlich aus, wenn openHAB beim Deploy bereits läuft – so wie eine Rule mit <code>System started</code> beim Laden einmal ausgeführt wird.</p>
+  <h3>Ausgabe</h3><dl class="message-properties"><dt>payload</dt><dd>das Startlevel</dd><dt>event</dt><dd><code>startlevel</code> oder <code>deploy</code></dd></dl>
+</script>
+
 <script type="text/html" data-help-name="openhab5-events">
   <p>Eigener Ereignisstrom mit frei wählbarem Topic-Filter.</p>
   <p>Für alles jenseits von Item-Zuständen: Thing-Status (<code>openhab/things/*/statuschanged</code>), Regelstatus (<code>openhab/rules/*/state</code>), Inbox (<code>openhab/inbox/*</code>) …</p><h3>Ausgabe</h3><dl class="message-properties"><dt>topic</dt><dd>das openHAB-Topic</dd><dt>payload <span class="property-type">object</span></dt><dd>die dekodierten Ereignisdaten</dd><dt>type</dt><dd>Ereignistyp, z. B. <code>ThingStatusInfoChangedEvent</code></dd></dl>
+<p><b>System-Trigger</b>: <code>openhab/system/*</code> liefert die Startlevel von openHAB (<code>StartlevelEvent</code>, 100 = vollständig gestartet).</p>
 </script>
 
 <script type="text/html" data-help-name="openhab5-rule">

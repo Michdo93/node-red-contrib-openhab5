@@ -16,7 +16,7 @@ module.exports = function (RED) {
     const umwandeln = config.convert === true || config.convert === "true";
 
     knoten.on("input", async (msg, send, done) => {
-      const name = config.item || msg.item || msg.topic;
+      const name = config.item || (typeof msg.item === "string" ? msg.item : null) || msg.topic;
       if (!name) return done(new Error("Kein Item: im Knoten eintragen oder msg.topic setzen"));
       const item = await items.getItem(name);
       if (item && item.error) {

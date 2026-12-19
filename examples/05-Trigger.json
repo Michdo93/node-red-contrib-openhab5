@@ -1,0 +1,721 @@
+[
+  {
+    "id": "t12tr",
+    "type": "tab",
+    "label": "openHAB-Trigger",
+    "disabled": false,
+    "info": "Alle Trigger von openHAB-Regeln als Eingangs-Nodes. Item-Namen an die eigene Installation anpassen."
+  },
+  {
+    "id": "t12tr_dbg1",
+    "type": "debug",
+    "z": "t12tr",
+    "name": "Trigger",
+    "x": 960,
+    "y": 420,
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "t12tr_in2",
+    "type": "openhab5-in",
+    "z": "t12tr",
+    "name": "Item received command",
+    "x": 180,
+    "y": 60,
+    "server": "oh5cfg",
+    "item": "Flur_Licht",
+    "eventtype": "command",
+    "initial": false,
+    "convert": false,
+    "groupevents": false,
+    "memberof": "",
+    "value": "",
+    "to": "",
+    "from": "",
+    "wires": [
+      [
+        "t12tr_chg3"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg3",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 60,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Item \" & topic & \" received command \" & payload",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_in4",
+    "type": "openhab5-in",
+    "z": "t12tr",
+    "name": "Item received command ON",
+    "x": 180,
+    "y": 110,
+    "server": "oh5cfg",
+    "item": "Flur_Licht",
+    "eventtype": "command",
+    "initial": false,
+    "convert": false,
+    "groupevents": false,
+    "memberof": "",
+    "value": "ON",
+    "to": "",
+    "from": "",
+    "wires": [
+      [
+        "t12tr_chg5"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg5",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 110,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Item \" & topic & \" received command ON\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_in6",
+    "type": "openhab5-in",
+    "z": "t12tr",
+    "name": "Item received update",
+    "x": 180,
+    "y": 160,
+    "server": "oh5cfg",
+    "item": "Flur_Helligkeit",
+    "eventtype": "stateupdated",
+    "initial": false,
+    "convert": false,
+    "groupevents": false,
+    "memberof": "",
+    "value": "",
+    "to": "",
+    "from": "",
+    "wires": [
+      [
+        "t12tr_chg7"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg7",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 160,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Item \" & topic & \" received update \" & payload",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_in8",
+    "type": "openhab5-in",
+    "z": "t12tr",
+    "name": "Item changed",
+    "x": 180,
+    "y": 210,
+    "server": "oh5cfg",
+    "item": "Flur_Bewegung",
+    "eventtype": "statechanged",
+    "initial": false,
+    "convert": false,
+    "groupevents": false,
+    "memberof": "",
+    "value": "",
+    "to": "",
+    "from": "",
+    "wires": [
+      [
+        "t12tr_chg9"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg9",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 210,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Item \" & topic & \" changed from \" & oldValue & \" to \" & payload",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_in10",
+    "type": "openhab5-in",
+    "z": "t12tr",
+    "name": "changed from OFF to ON",
+    "x": 180,
+    "y": 260,
+    "server": "oh5cfg",
+    "item": "Flur_Bewegung",
+    "eventtype": "statechanged",
+    "initial": false,
+    "convert": false,
+    "groupevents": false,
+    "memberof": "",
+    "value": "",
+    "to": "ON",
+    "from": "OFF",
+    "wires": [
+      [
+        "t12tr_chg11"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg11",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 260,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Item \" & topic & \" changed from OFF to ON\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_in12",
+    "type": "openhab5-in",
+    "z": "t12tr",
+    "name": "Member of received command",
+    "x": 180,
+    "y": 310,
+    "server": "oh5cfg",
+    "item": "",
+    "eventtype": "command",
+    "initial": false,
+    "convert": false,
+    "groupevents": false,
+    "memberof": "gFlur",
+    "value": "",
+    "to": "",
+    "from": "",
+    "wires": [
+      [
+        "t12tr_chg13"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg13",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 310,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Member of \" & group & \" received command: \" & topic & \" = \" & payload",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_in14",
+    "type": "openhab5-in",
+    "z": "t12tr",
+    "name": "Member of changed to ON",
+    "x": 180,
+    "y": 360,
+    "server": "oh5cfg",
+    "item": "",
+    "eventtype": "statechanged",
+    "initial": false,
+    "convert": false,
+    "groupevents": false,
+    "memberof": "gFlur",
+    "value": "",
+    "to": "ON",
+    "from": "",
+    "wires": [
+      [
+        "t12tr_chg15"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg15",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 360,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Member of \" & group & \" changed to ON: \" & topic",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_inj16",
+    "type": "inject",
+    "z": "t12tr",
+    "name": "Time is 8:00",
+    "x": 180,
+    "y": 410,
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "00 08 * * *",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "wires": [
+      [
+        "t12tr_chg17"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg17",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 410,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Time is 8:00\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_cron18",
+    "type": "cronplus",
+    "z": "t12tr",
+    "name": "Time cron",
+    "x": 180,
+    "y": 460,
+    "outputField": "payload",
+    "timeZone": "",
+    "storeName": "",
+    "commandResponseMsgOutput": "output1",
+    "defaultLocation": "",
+    "defaultLocationType": "default",
+    "outputs": 1,
+    "options": [
+      {
+        "name": "cron",
+        "topic": "cron",
+        "payloadType": "date",
+        "payload": "",
+        "expressionType": "cron",
+        "expression": "0 0/30 * * * *",
+        "location": "",
+        "offset": "0",
+        "solarType": "all",
+        "solarEvents": "sunrise,sunset"
+      }
+    ],
+    "wires": [
+      [
+        "t12tr_chg19"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg19",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 460,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Time cron \\\"0 0/30 * * * ?\\\"\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_tm20",
+    "type": "openhab5-time",
+    "z": "t12tr",
+    "name": "Time is Wecker_Zeit",
+    "x": 180,
+    "y": 510,
+    "server": "oh5cfg",
+    "item": "Wecker_Zeit",
+    "timeonly": true,
+    "offset": 0,
+    "wires": [
+      [
+        "t12tr_chg21"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg21",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 510,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Time is \" & topic & \" timeOnly\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_th22",
+    "type": "openhab5-thing",
+    "z": "t12tr",
+    "name": "Thing changed",
+    "x": 180,
+    "y": 560,
+    "server": "oh5cfg",
+    "thing": "virtualdevice:*:nodered:*",
+    "eventtype": "statuschanged",
+    "initial": false,
+    "to": "",
+    "wires": [
+      [
+        "t12tr_chg23"
+      ]
+    ],
+    "from": ""
+  },
+  {
+    "id": "t12tr_chg23",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 560,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Thing \" & topic & \" changed from \" & oldValue & \" to \" & payload",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_th24",
+    "type": "openhab5-thing",
+    "z": "t12tr",
+    "name": "Thing received update",
+    "x": 180,
+    "y": 610,
+    "server": "oh5cfg",
+    "thing": "virtualdevice:*:nodered:*",
+    "eventtype": "status",
+    "initial": false,
+    "to": "",
+    "wires": [
+      [
+        "t12tr_chg25"
+      ]
+    ],
+    "from": ""
+  },
+  {
+    "id": "t12tr_chg25",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 610,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Thing \" & topic & \" received update \" & payload",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_ch26",
+    "type": "openhab5-channel",
+    "z": "t12tr",
+    "name": "Channel triggered",
+    "x": 180,
+    "y": 660,
+    "server": "oh5cfg",
+    "channel": "astro:sun:local:rise#event",
+    "event": "START",
+    "wires": [
+      [
+        "t12tr_chg27"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg27",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 660,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Channel \" & topic & \" triggered \" & payload",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_sys28",
+    "type": "openhab5-system",
+    "z": "t12tr",
+    "name": "System started",
+    "x": 180,
+    "y": 710,
+    "server": "oh5cfg",
+    "startlevel": 100,
+    "ondeploy": true,
+    "wires": [
+      [
+        "t12tr_chg29"
+      ]
+    ]
+  },
+  {
+    "id": "t12tr_chg29",
+    "type": "change",
+    "z": "t12tr",
+    "name": "Text",
+    "x": 560,
+    "y": 710,
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"System started\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "wires": [
+      [
+        "t12tr_dbg1"
+      ]
+    ]
+  },
+  {
+    "id": "oh5cfg",
+    "type": "openhab5-config",
+    "name": "openHAB",
+    "url": "http://localhost:8080",
+    "timeout": 10
+  }
+]

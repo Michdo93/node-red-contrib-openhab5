@@ -1,6 +1,6 @@
 {
   "name": "node-red-contrib-openhab5",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Node-RED nodes for openHAB 5 (and 4): item events via SSE, commands, states, rules and checks with nodejs-openhab-test-suite",
   "author": "Michael Christian Dörflinger <michaeldoerflinger93@gmail.com>",
   "license": "MIT",

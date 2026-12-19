@@ -34,8 +34,12 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms));
       { id: "g", type: "openhab5-get", server: "s", item: SCHALTER },
       { id: "e", type: "openhab5-events", server: "s", topics: "openhab/things/*" },
       { id: "r", type: "openhab5-rule", server: "s", rule: "virtuelles_haus-2" },
-      { id: "t", type: "openhab5-test", server: "s", check: "itemExists", target: SCHALTER }), zugang);
-    for (const id of ["i", "o", "g", "e", "r", "t"]) assert.ok(helper.getNode(id), id);
+      { id: "t", type: "openhab5-test", server: "s", check: "itemExists", target: SCHALTER },
+      { id: "th", type: "openhab5-thing", server: "s", thing: "*" },
+      { id: "c", type: "openhab5-channel", server: "s", channel: "*" },
+      { id: "z", type: "openhab5-time", server: "s", item: "Haus_Uhrzeit", timeonly: true },
+      { id: "y", type: "openhab5-system", server: "s" }), zugang);
+    for (const id of ["i", "o", "g", "e", "r", "t", "th", "c", "z", "y"]) assert.ok(helper.getNode(id), id);
   });
 
   it("out sendet einen Befehl, in meldet die Änderung", async function () {

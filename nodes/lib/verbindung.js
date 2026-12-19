@@ -7,7 +7,7 @@
 const { EventEmitter } = require("events");
 const { OpenHABClient, Events, iterSSEEvents } = require("nodejs-openhab-rest-client");
 
-const THEMEN = "openhab/items/*,openhab/things/*,openhab/rules/*";
+const THEMEN = "openhab/items/*,openhab/things/*,openhab/rules/*,openhab/channels/*";
 
 /** Zerlegt ein openHAB-Ereignis in die Felder, die Flows brauchen. */
 function zerlegen(ereignis) {
